@@ -1,0 +1,74 @@
+/* ═══════════════════════════════════════════════════════════
+   src/styles/layout.css  —  Sidebar, Header, Main, Scanline
+   ═══════════════════════════════════════════════════════════ */
+
+.app-layout     { display: flex; min-height: 100vh; }
+
+/* ── Scanline overlay ───────────────────────────────────────── */
+.scanline-wrap  { position: fixed; inset: 0; pointer-events: none; z-index: 9999; overflow: hidden; }
+.scanline-line  { position: absolute; left: 0; right: 0; height: 2px; background: linear-gradient(transparent, rgba(0,212,255,0.04), transparent); animation: scanline 6s linear infinite; }
+.submit-flash   { position: fixed; inset: 0; background: #00d4ff08; z-index: 9998; pointer-events: none; }
+
+/* ── Sidebar ────────────────────────────────────────────────── */
+.sidebar {
+  width: 220px;
+  background: linear-gradient(180deg, #0d1117, #090b10);
+  border-right: 1px solid var(--border);
+  padding: 20px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex-shrink: 0;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+/* Logo */
+.sidebar__logo        { text-align: center; padding: 8px 0 24px; }
+.sidebar__logo-name   { font-family: var(--fd); font-size: 22px; font-weight: 900; color: var(--neon); letter-spacing: 3px; animation: glow-pulse 3s ease-in-out infinite; }
+.sidebar__logo-sub    { font-family: var(--fc); font-size: 9px; color: var(--text2); letter-spacing: 4px; margin-top: 2px; }
+.sidebar__logo-line   { height: 1px; background: linear-gradient(90deg, transparent, var(--neon), transparent); margin-top: 12px; opacity: 0.4; }
+
+/* Game selector */
+.sidebar__game-label  { font-family: var(--fc); font-size: 9px; color: var(--text2); letter-spacing: 2px; margin-bottom: 6px; padding-left: 4px; }
+.game-btn             { display: block; width: 100%; padding: 8px 12px; border-radius: 4px; background: transparent; border: 1px solid transparent; color: var(--text2); font-family: var(--fc); font-size: 12px; text-align: left; transition: all 0.2s; margin-bottom: 2px; }
+.game-btn--active     { background: #00d4ff15; border-color: #00d4ff30; color: var(--neon); }
+
+/* Divider */
+.sidebar__divider     { height: 1px; background: var(--border); margin: 4px 0 12px; }
+
+/* Bottom section */
+.sidebar__bottom      { margin-top: auto; padding: 12px 0; }
+.sidebar__user-card   { padding: 10px 12px; background: #00d4ff08; border: 1px solid #00d4ff20; border-radius: 6px; margin-bottom: 8px; }
+.sidebar__username    { font-family: var(--fd); font-size: 11px; color: var(--neon); letter-spacing: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sidebar__email       { font-family: var(--fc); font-size: 9px; color: var(--text2); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Logout */
+.logout-btn           { width: 100%; padding: 9px 12px; background: transparent; border: 1px solid #ff336630; border-radius: 6px; color: var(--loss); font-family: var(--fd); font-size: 11px; letter-spacing: 2px; transition: all 0.2s; text-align: left; }
+.logout-btn:hover     { background: #ff336615; border-color: #ff336660; }
+
+/* Status */
+.sidebar__status      { font-family: var(--fc); font-size: 10px; color: var(--text2); text-align: center; margin-top: 10px; line-height: 1.8; }
+.sidebar__status-dot  { color: var(--neon3); }
+
+/* ── Main content ───────────────────────────────────────────── */
+.main-content         { flex: 1; padding: 24px 28px; overflow-y: auto; }
+
+/* Header */
+.main-header          { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; }
+.main-header__title   { font-family: var(--fd); font-size: 22px; font-weight: 700; color: #fff; letter-spacing: 2px; }
+.main-header__sub     { font-family: var(--fc); font-size: 11px; color: var(--text2); margin-top: 2px; }
+.main-header__user    { font-family: var(--fc); font-size: 11px; color: var(--text2); text-align: right; }
+.main-header__user-name { color: var(--neon); }
+
+/* Page wrapper */
+.page-view            { animation: slide-in 0.3s ease; }
+
+/* ── Loading screen ─────────────────────────────────────────── */
+.loading-screen       { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; background: var(--bg); gap: 24px; }
+.loading-screen__name { font-family: var(--fd); font-size: 36px; font-weight: 900; color: var(--neon); letter-spacing: 6px; animation: glow-pulse 1.5s ease-in-out infinite; }
+.loading-screen__track { width: 200px; height: 3px; background: var(--border); border-radius: 2px; overflow: hidden; }
+.loading-screen__bar  { height: 100%; background: linear-gradient(90deg, var(--neon), var(--neon2)); border-radius: 2px; animation: loading-bar 1.2s ease-in-out infinite; }
+.loading-screen__text { font-family: var(--fc); font-size: 11px; color: var(--text2); letter-spacing: 3px; }

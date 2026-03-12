@@ -1,0 +1,181 @@
+/* ═══════════════════════════════════════════════════════════
+   src/styles/components.css  —  Panel, StatBox, RankBadge,
+   NavItem, MatchRow, Notification, inputs, buttons, etc.
+   ═══════════════════════════════════════════════════════════ */
+
+/* ── Panel ──────────────────────────────────────────────────── */
+.panel {
+  background: linear-gradient(135deg, #131923, #0d1420);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 20px #00000060;
+  animation: slide-in 0.35s ease;
+}
+.panel::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border), transparent);
+}
+.panel--glow {
+  border-color: var(--neon);
+  box-shadow: 0 0 20px #00d4ff30, inset 0 0 30px #00d4ff08;
+}
+.panel--glow::before {
+  background: linear-gradient(90deg, transparent, var(--neon), transparent);
+}
+
+/* ── SectionTitle ───────────────────────────────────────────── */
+.section-title {
+  font-family: var(--fd);
+  font-size: 12px;
+  color: var(--neon);
+  letter-spacing: 3px;
+  margin-bottom: 16px;
+  text-transform: uppercase;
+}
+
+/* ── StatBox ────────────────────────────────────────────────── */
+.stat-box {
+  background: linear-gradient(135deg, #0d1420, #131923);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 16px;
+  text-align: center;
+  transition: border-color 0.3s;
+}
+.stat-box__value {
+  font-family: var(--fd);
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+.stat-box__label {
+  font-family: var(--fm);
+  font-size: 12px;
+  color: var(--text2);
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+.stat-box__sub {
+  font-size: 11px;
+  color: var(--text2);
+  margin-top: 2px;
+  font-family: var(--fc);
+}
+
+/* ── RankBadge ──────────────────────────────────────────────── */
+.rank-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 4px;
+  padding: 3px 10px;
+  font-family: var(--fd);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+.rank-badge__dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* ── NavItem ────────────────────────────────────────────────── */
+.nav-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 6px;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--text2);
+  font-family: var(--fm);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  transition: all 0.2s;
+  width: 100%;
+  text-align: left;
+}
+.nav-btn:hover                    { color: var(--text); border-color: var(--border); }
+.nav-btn--active                  { background: linear-gradient(135deg,#00d4ff15,#00d4ff08); border-color: #00d4ff40; color: var(--neon); box-shadow: 0 0 10px #00d4ff20; }
+.nav-btn--active:hover            { color: var(--neon); border-color: #00d4ff40; }
+.nav-btn__icon                    { font-size: 18px; }
+
+/* ── Form inputs ────────────────────────────────────────────── */
+.form-field                       { width: 100%; }
+.form-field__label                { display: block; font-family: var(--fc); font-size: 10px; color: var(--text2); margin-bottom: 4px; letter-spacing: 2px; }
+.app-input, .app-select           { width: 100%; padding: 10px 12px; background: var(--bg2); border: 1px solid var(--border); border-radius: 4px; color: var(--text); font-family: var(--fc); font-size: 14px; outline: none; transition: border-color 0.2s; }
+.app-select                       { font-size: 13px; }
+.app-input:focus, .app-select:focus { border-color: var(--neon); }
+
+/* ── PrimaryButton ──────────────────────────────────────────── */
+.primary-btn {
+  padding: 12px 28px;
+  background: linear-gradient(135deg, var(--neon), #0099cc);
+  border-radius: 6px;
+  color: #000;
+  font-family: var(--fd);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  box-shadow: 0 0 20px #00d4ff60;
+  transition: box-shadow 0.2s, transform 0.15s;
+}
+.primary-btn:hover { box-shadow: 0 0 40px #00d4ff80; transform: translateY(-1px); }
+
+/* ── MatchRow ───────────────────────────────────────────────── */
+.match-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 16px;
+  border-radius: 6px;
+  transition: border-color 0.2s;
+}
+.match-row--compact              { gap: 12px; padding: 10px 14px; }
+.match-row--win                  { background: #39ff1405; border: 1px solid #39ff1425; }
+.match-row--loss                 { background: #ff336605; border: 1px solid #ff336625; }
+.match-row--win:hover            { border-color: #39ff1460; }
+.match-row--loss:hover           { border-color: #ff336660; }
+.match-row__result               { width: 70px; font-family: var(--fd); font-size: 11px; font-weight: 700; flex-shrink: 0; }
+.match-row__result--win          { color: var(--win); }
+.match-row__result--loss         { color: var(--loss); }
+.match-row__info                 { flex: 1; }
+.match-row__map                  { font-family: var(--fm); font-size: 15px; font-weight: 600; color: var(--text); }
+.match-row__meta                 { font-family: var(--fc); font-size: 11px; color: var(--text2); }
+.match-row__meta--compact        { font-family: var(--fc); font-size: 12px; color: var(--text); }
+.match-row__agent-name           { color: var(--neon2); }
+.match-row__kda                  { text-align: center; }
+.match-row__kda-val              { font-family: var(--fd); font-weight: 700; color: var(--text); }
+.match-row__kda-val--full        { font-size: 18px; }
+.match-row__kda-val--compact     { font-size: 14px; }
+.match-row__kda-ratio            { font-family: var(--fc); font-size: 10px; color: var(--text2); }
+.match-row__mvp                  { font-family: var(--fd); font-size: 10px; color: var(--gold); border: 1px solid #ffd70050; padding: 2px 8px; border-radius: 3px; flex-shrink: 0; }
+.match-row__date                 { font-family: var(--fc); font-size: 10px; color: var(--text2); width: 70px; text-align: right; flex-shrink: 0; }
+
+/* ── Notification ───────────────────────────────────────────── */
+.notif {
+  position: fixed; top: 20px; right: 20px; z-index: 10000;
+  border-radius: 8px; padding: 12px 20px;
+  font-family: var(--fd); font-size: 13px; letter-spacing: 1px;
+  animation: notify-in 0.3s ease;
+}
+.notif--success { background: #39ff1415; border: 1px solid #39ff1460; color: var(--win);  box-shadow: 0 0 20px #39ff1430; }
+.notif--error   { background: #ff336615; border: 1px solid #ff336660; color: var(--loss); box-shadow: 0 0 20px #ff336630; }
+
+/* ── ChartTooltip ───────────────────────────────────────────── */
+.chart-tooltip       { background: #0d1420; border: 1px solid #00d4ff40; border-radius: 6px; padding: 10px 14px; font-family: var(--fc); font-size: 12px; }
+.chart-tooltip__label { color: var(--neon); margin-bottom: 4px; }
+
+/* ── ProgressBar ────────────────────────────────────────────── */
+.progress-bar        { width: 100%; height: 8px; background: var(--bg2); border-radius: 4px; overflow: hidden; }
+.progress-bar__fill  { height: 100%; transition: width 0.3s; }

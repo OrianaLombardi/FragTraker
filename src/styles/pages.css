@@ -1,0 +1,54 @@
+/* ═══════════════════════════════════════════════════════════
+   src/styles/pages.css  —  Dashboard, Matches, Stats, Leaderboard
+   ═══════════════════════════════════════════════════════════ */
+
+/* ── Page wrapper ───────────────────────────────────────────── */
+.page { display: flex; flex-direction: column; gap: 20px; }
+
+/* ── Dashboard — perfil hero ────────────────────────────────── */
+.profile-card          { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+.profile-avatar        { width: 80px; height: 80px; border-radius: 50%; flex-shrink: 0; background: linear-gradient(135deg,var(--neon),var(--neon2)); display: flex; align-items: center; justify-content: center; font-family: var(--fd); font-size: 22px; font-weight: 900; color: #fff; box-shadow: 0 0 30px #00d4ff60, 0 0 60px #00d4ff20; animation: pulse-neon 2s ease-in-out infinite; }
+.profile-info          { flex: 1; min-width: 200px; }
+.profile-name          { font-family: var(--fd); font-size: 22px; font-weight: 700; color: #fff; letter-spacing: 2px; animation: glow-pulse 3s ease-in-out infinite; }
+.profile-badges        { display: flex; align-items: center; gap: 12px; margin-top: 6px; flex-wrap: wrap; }
+.profile-online        { font-family: var(--fc); font-size: 12px; color: var(--neon3); }
+.profile-rank-progress { margin-top: 12px; }
+.profile-rank-header   { display: flex; justify-content: space-between; margin-bottom: 4px; }
+.profile-rank-label    { font-family: var(--fc); font-size: 11px; color: var(--text2); }
+.profile-rank-pct      { font-family: var(--fc); font-size: 11px; color: var(--neon); }
+.profile-rank-track    { height: 6px; background: var(--bg); border-radius: 3px; overflow: hidden; border: 1px solid var(--border); }
+.profile-rank-fill     { height: 100%; background: linear-gradient(90deg,var(--neon),var(--neon2)); border-radius: 3px; box-shadow: 0 0 10px var(--neon); transition: width 1s ease; }
+.profile-stats-grid    { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+/* ── Stat grid ──────────────────────────────────────────────── */
+.stat-grid-4  { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; }
+.stat-grid-3  { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; }
+.stat-grid-2  { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+/* ── Match form ─────────────────────────────────────────────── */
+.match-form-grid     { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; }
+.match-form-footer   { margin-top: 16px; }
+
+/* ── Leaderboard row ────────────────────────────────────────── */
+.lb-row              { display: flex; align-items: center; gap: 16px; padding: 14px 16px; border-radius: 6px; }
+.lb-row--user        { background: linear-gradient(135deg,#00d4ff08,#00d4ff04); border: 1px solid #00d4ff40; }
+.lb-row--other       { background: linear-gradient(135deg,#131923,#0d1420); border: 1px solid var(--border); }
+.lb-rank             { font-family: var(--fd); font-size: 18px; font-weight: 900; width: 36px; text-align: center; }
+.lb-rank--gold       { color: var(--gold); text-shadow: 0 0 10px var(--gold); }
+.lb-rank--silver     { color: #C0C0C0; }
+.lb-rank--bronze     { color: #CD7F32; }
+.lb-rank--default    { color: var(--text2); }
+.lb-avatar           { width: 42px; height: 42px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-family: var(--fd); font-size: 12px; font-weight: 700; }
+.lb-avatar--user     { background: linear-gradient(135deg,var(--neon),var(--neon2)); color: #000; border: 2px solid var(--neon); box-shadow: 0 0 15px #00d4ff60; }
+.lb-avatar--other    { background: linear-gradient(135deg,#1e2d45,#131923); color: var(--text2); border: 2px solid var(--border); }
+.lb-info             { flex: 1; }
+.lb-name             { font-family: var(--fm); font-size: 16px; font-weight: 700; }
+.lb-name--user       { color: var(--neon); }
+.lb-name--other      { color: var(--text); }
+.lb-you-badge        { font-size: 10px; color: var(--neon); border: 1px solid #00d4ff40; padding: 1px 6px; border-radius: 3px; margin-left: 8px; }
+.lb-stats            { display: grid; grid-template-columns: repeat(3,70px); gap: 12px; text-align: center; }
+.lb-stat-val         { font-family: var(--fd); font-size: 16px; font-weight: 700; }
+.lb-stat-label       { font-family: var(--fc); font-size: 10px; color: var(--text2); }
+
+/* ── Match list ─────────────────────────────────────────────── */
+.match-list          { display: flex; flex-direction: column; gap: 8px; }
